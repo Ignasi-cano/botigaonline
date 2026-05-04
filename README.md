@@ -46,16 +46,8 @@ Per fer-ho funcionar:
 2. Crea un nou projecte i activa **Firestore Database** en mode de proves.
 3. Vés a configuració del projecte -> General, i genera els paràmetres d'una app web (SDK).
 4. Posa aquestes claus exactes al teu fitxer `.env` utilitzant els noms de variables detallats a l'arxiu `.env.example`.
-*(Nota: Les credencials personals mai s'han de pujar al repositori per seguretat. Ja s'han exclòs mitjançant `.gitignore`).*
 
 ## Captures de pantalla de cada pàgina
-*(Nota per a l'alumne: Has d'adjuntar captures de pantalla reals funcionant al teu ordinador o substituir aquests espais en blanc quan facis el document PDF de la pràctica)*.
-
-1. **Pàgina d'Inici (Catàleg)**: *(Afegeix imatge de ProductCatalog.jsx aquí)*
-2. **Pàgina de Detall del Producte**: *(Afegeix imatge de ProductDetail.jsx aquí)*
-3. **Carretó de la Compra**: *(Afegeix imatge de ShoppingCart.jsx aquí)*
-4. **Formulari de Pagament i Checkout**: *(Afegeix imatge de Checkout.jsx mostrant Stripe aquí)*
-5. **Confirmació d'Èxit**: *(Afegeix imatge de Confirmation.jsx aquí)*
 
 ![Pàgina principal amb les opcions de compra](/img/PagInici.png)
 ![Pàgina amb les dades del objecta seleccionat](/img/Dades.png)
