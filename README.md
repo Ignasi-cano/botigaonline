@@ -1,70 +1,74 @@
-# Getting Started with Create React App
+# BotigaOnline 🛒💻
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Aquest és el projecte final de curs on hem desenvolupat un e-commerce complet de productes tecnològics utilitzant React i Firebase. 
 
-## Available Scripts
+## Descripció del projecte
+La BotigaOnline és una aplicació web (*Single Page Application*) que permet als usuaris navegar per un catàleg de productes electrònics (ordinadors, etc.), veure'n els detalls individuals, afegir-los a un carretó de la compra gestionat globalment, i finalment simular una transacció de pagament totalment integrada mitjançant la passarel·la Stripe.
 
-In the project directory, you can run:
+Les dades dels productes s'allotgen de forma remota a una base de dades en temps real (Firestore) per garantir que el catàleg no està hardcoded.
 
-### `npm start`
+## Tecnologies utilitzades
+- **Frontend Core**: React 18
+- **Enrutament**: React Router DOM v6
+- **Disseny / UI**: Material-UI (MUI) v6
+- **Backend as a Service (BaaS)**: Firebase (servei de Firestore)
+- **Passarel·la de pagament**: Stripe (react-stripe-js)
+- **Gestió d'estat**: Context API (Gestió global)
+- **Persistència local**: `localStorage` (per conservar el carret de la compra)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Instruccions d'instal·lació
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+1. **Clonar el repositori**:
+   ```bash
+   git clone https://github.com/teu-usuari/BotigaOnline.git
+   cd BotigaOnline
+   ```
 
-### `npm test`
+2. **Instal·lar les dependències**:
+   ```bash
+   npm install
+   ```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+3. **Configurar l'entorn**:
+   - Duplica l'arxiu `.env.example` i reanomena'l a `.env` a l'arrel del projecte.
+   - Omple el nou arxiu `.env` amb les teves pròpies credencials de Firebase i la teva *Publishable Key* de Stripe en "test mode".
 
-### `npm run build`
+4. **Arrancar el servidor de desenvolupament**:
+   ```bash
+   npm start
+   ```
+   L'aplicació estarà disponible a [http://localhost:3000](http://localhost:3000).
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Configuració de Firebase
+Aquest projecte requereix una connexió a una col·lecció de Firestore anomenada `productes`.
+Per fer-ho funcionar:
+1. Vés a la consola de [Firebase](https://console.firebase.google.com/).
+2. Crea un nou projecte i activa **Firestore Database** en mode de proves.
+3. Vés a configuració del projecte -> General, i genera els paràmetres d'una app web (SDK).
+4. Posa aquestes claus exactes al teu fitxer `.env` utilitzant els noms de variables detallats a l'arxiu `.env.example`.
+*(Nota: Les credencials personals mai s'han de pujar al repositori per seguretat. Ja s'han exclòs mitjançant `.gitignore`).*
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Captures de pantalla de cada pàgina
+*(Nota per a l'alumne: Has d'adjuntar captures de pantalla reals funcionant al teu ordinador o substituir aquests espais en blanc quan facis el document PDF de la pràctica)*.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+1. **Pàgina d'Inici (Catàleg)**: *(Afegeix imatge de ProductCatalog.jsx aquí)*
+2. **Pàgina de Detall del Producte**: *(Afegeix imatge de ProductDetail.jsx aquí)*
+3. **Carretó de la Compra**: *(Afegeix imatge de ShoppingCart.jsx aquí)*
+4. **Formulari de Pagament i Checkout**: *(Afegeix imatge de Checkout.jsx mostrant Stripe aquí)*
+5. **Confirmació d'Èxit**: *(Afegeix imatge de Confirmation.jsx aquí)*
 
-### `npm run eject`
+![Pàgina principal amb les opcions de compra](/img/PagInici.png)
+![Pàgina amb les dades del objecta seleccionat](/img/Dades.png)
+![Pàgina del carrito la cual mostra els objectes que es compraran](/img/carrito.png)
+![Pàgina per omplir la informacio per procedir amb la compra](/img/compra.png)
+![Pàgina de validacio de la compra](/img/validacio.png)
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Dificultats trobades i solucions
+Durant el desenvolupament de l'aplicació van aparèixer diversos reptes destacables:
+- **Disposició de la graella (MUI v6)**: El comportament de l'element `<Grid>` va donar problemes de col·lapse (els elements es posaven l'un sobre l'altre o es reduïen dràsticament). Es va resoldre canviant l'enfocament i utilitzant el component `<Box>` dissenyat amb estructures explícites de *Flexbox*.
+- **Càrrega de targetes amb Stripe**: En incrustar elements iframes a les pàgines React pot provocar talls visuals del text, però es va solucionar ajustant els paràmetres d'estil i llevant les opcions de `padding` de l'API de Stripe per basar-nos només en les estructures dels divisors propis.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## Possibles millores futures
+- Afegir l'opció de gestió de perfils per crear usuaris on poder revisar l'historial complet de comandes anteriors mitjançant Firebase Authentication.
+- Connectar la Pàgina de Confirmació de comanda de veritat a la base de dades Firestore de manera que redueixi la xifra real destock dels productes un cop han estat venuts.
+- Suport Multi-idioma utilitzant llibreries com `react-i18next`.
